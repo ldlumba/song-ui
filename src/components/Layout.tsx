@@ -29,8 +29,8 @@ export function Layout(props: {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const drawer = (
-    <div className="h-full bg-[#09152b] text-slate-100">
-      <div className="border-b border-white/8 px-4 py-5">
+    <div className="h-full text-slate-100">
+      <div className="border-b border-white/6 px-4 py-5">
         <Typography variant="overline" sx={{ letterSpacing: "0.24em", color: "#93c5fd" }}>
           Song App
         </Typography>
@@ -103,12 +103,12 @@ export function Layout(props: {
               }}
               sx={{
                 "& .MuiInputBase-root": {
-                  backgroundColor: "rgba(15,23,42,0.82)",
+                  backgroundColor: "rgba(11, 24, 46, 0.88)",
                   color: "#eff6ff",
                   borderRadius: "999px"
                 },
                 "& .MuiOutlinedInput-notchedOutline": {
-                  borderColor: "rgba(96,165,250,0.14)"
+                  borderColor: "rgba(96,165,250,0.12)"
                 }
               }}
             />
@@ -116,7 +116,14 @@ export function Layout(props: {
         </Toolbar>
       </AppBar>
 
-      <Box sx={{ display: "flex" }}>
+      <Box
+        sx={{
+          display: "flex",
+          minHeight: "calc(100vh - 65px)",
+          background:
+            "linear-gradient(180deg, rgba(9, 19, 37, 0.18) 0%, rgba(9, 19, 37, 0.08) 24%, rgba(9, 19, 37, 0) 45%)"
+        }}
+      >
         <Drawer
           variant="temporary"
           open={mobileOpen}
@@ -124,7 +131,7 @@ export function Layout(props: {
           ModalProps={{ keepMounted: true }}
           sx={{
             display: { xs: "block", md: "none" },
-            "& .MuiDrawer-paper": { width: drawerWidth, borderRightColor: "rgba(96,165,250,0.12)" }
+            "& .MuiDrawer-paper": { width: drawerWidth, borderRightColor: "rgba(96,165,250,0.08)" }
           }}
         >
           {drawer}
@@ -137,8 +144,7 @@ export function Layout(props: {
             "& .MuiDrawer-paper": {
               width: drawerWidth,
               boxSizing: "border-box",
-              backgroundColor: "#09152b",
-              borderRightColor: "rgba(96,165,250,0.12)"
+              borderRightColor: "rgba(96,165,250,0.08)"
             }
           }}
           open
@@ -146,7 +152,7 @@ export function Layout(props: {
           {drawer}
         </Drawer>
 
-        <Box component="main" sx={{ flexGrow: 1 }}>
+        <Box component="main" sx={{ flexGrow: 1, backgroundColor: "transparent" }}>
           <div className="mx-auto w-full max-w-7xl p-4 sm:p-6">{props.children}</div>
         </Box>
       </Box>

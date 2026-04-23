@@ -27,9 +27,21 @@ const theme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: "rgba(6, 13, 27, 0.78)",
+          background:
+            "linear-gradient(180deg, rgba(9, 19, 37, 0.92) 0%, rgba(9, 19, 37, 0.78) 100%)",
           backdropFilter: "blur(18px)",
-          borderBottom: "1px solid rgba(96, 165, 250, 0.14)"
+          borderBottom: "1px solid rgba(96, 165, 250, 0.1)",
+          boxShadow: "none"
+        }
+      }
+    },
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          minHeight: "100vh"
+        },
+        "#root": {
+          minHeight: "100%"
         }
       }
     },
@@ -43,7 +55,8 @@ const theme = createTheme({
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          backgroundColor: "#09152b"
+          background:
+            "linear-gradient(180deg, rgba(9, 21, 43, 0.98) 0%, rgba(8, 19, 38, 0.96) 100%)"
         }
       }
     }
